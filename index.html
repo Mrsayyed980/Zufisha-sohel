@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dawat-e-Nikah | Zufisha & Sohel</title>
+
+  <!-- Fonts: Script + Luxury Serif + Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="door-locked">
+
+
+  <!-- Floating Confetti & Rose Petals -->
+  <canvas id="petals-canvas"></canvas>
+  <audio id="wedding-song" preload="auto" loop>
+  <source src="items/Alfaaz.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- =========================================================
+       PAGE 1: DOUBLE-DOOR GOLDEN INVITATION COVER
+       ========================================================= -->
+  <div id="door-overlay">
+    <div class="door-container" id="door-container">
+      <div class="door-panel door-left"></div>
+      <div class="door-panel door-right"></div>
+
+      <div class="door-center-content">
+        <div class="door-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="door-kicker">DAWAT-E-NIKAH</div>
+
+        <div class="door-names gold-foil-text">Zufisha</div>
+        <span class="door-amp">&amp;</span>
+        <div class="door-names gold-foil-text">Sohel</div>
+
+        <div class="door-line"></div>
+        <div class="door-date">11TH DECEMBER 2026</div>
+
+        <button type="button" class="tap-seal-btn" id="open-doors-btn" aria-label="Tap to Open Invitation">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <path d="M22 6C15.5 6 10.5 11 10.5 17.5C10.5 24 15.5 29 22 29C17.5 27.5 14.5 23 14.5 17.5C14.5 12 17.5 7.5 22 6Z" fill="url(#goldGrad1)"/>
+            <path d="M24.5 12.5L25.6 15.2L28.5 15.4L26.3 17.3L27 20.1L24.5 18.6L22 20.1L22.7 17.3L20.5 15.4L23.4 15.2L24.5 12.5Z" fill="url(#goldGrad1)"/>
+            <defs>
+              <linearGradient id="goldGrad1" x1="10" y1="6" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E2C07D"/>
+                <stop offset="1" stop-color="#9C6F2B"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="tap-seal-text">TAP TO OPEN</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FIRST PAGE: CELESTIAL FLORAL ARCH & COUPLE HERO
+       ========================================================= -->
+  <header class="celestial-first-page" id="first-page">
+    <div class="first-page-photo-bg">
+      <img src="items/couple-bg.jpg" alt="Sohail & Jufisha" onerror="this.style.display='none'">
+    </div>
+
+    <svg class="floral-arch-backdrop" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M840 720V290C840 165 935 80 1045 80C1140 80 1200 140 1200 220" stroke="#D4AF6A" stroke-width="2" opacity="0.65"/>
+      <path d="M862 720V300C862 185 945 105 1045 105C1130 105 1185 160 1185 230" stroke="#E5C78B" stroke-width="1.2" opacity="0.5"/>
+      <rect x="822" y="290" width="24" height="430" fill="#F8E9DC" stroke="#D4AF6A" stroke-width="1.4" opacity="0.55"/>
+      <rect x="1125" y="290" width="26" height="430" fill="#F8E9DC" stroke="#D4AF6A" stroke-width="1.4" opacity="0.55"/>
+
+      <g class="floral-garland-sway" opacity="0.72">
+        <path d="M0 0 Q180 75 360 15 T720 45 T1200 10" stroke="#B7A88E" stroke-width="2.2"/>
+        <circle cx="85" cy="36" r="24" fill="#FFF7F2" stroke="#E8C9B8" stroke-width="1"/>
+        <circle cx="85" cy="36" r="14" fill="#FDE8DF"/>
+        <circle cx="215" cy="48" r="28" fill="#FFF9F5" stroke="#E8C9B8" stroke-width="1"/>
+        <circle cx="215" cy="48" r="16" fill="#FCE5DC"/>
+        <circle cx="355" cy="24" r="22" fill="#FFF7F2" stroke="#E8C9B8" stroke-width="1"/>
+        <circle cx="520" cy="42" r="26" fill="#FFF9F5" stroke="#E8C9B8" stroke-width="1"/>
+        <circle cx="690" cy="52" r="25" fill="#FFF7F2" stroke="#E8C9B8" stroke-width="1"/>
+        <circle cx="885" cy="32" r="27" fill="#FFF9F5" stroke="#E8C9B8" stroke-width="1"/>
+        <circle cx="1055" cy="44" r="24" fill="#FFF7F2" stroke="#E8C9B8" stroke-width="1"/>
+
+        <g fill="#F8ECE3" stroke="#DFC3B0" stroke-width="0.7">
+          <circle cx="145" cy="85" r="5"/><circle cx="148" cy="102" r="5"/><circle cx="142" cy="118" r="4.5"/><circle cx="146" cy="134" r="4"/>
+          <circle cx="285" cy="78" r="5.5"/><circle cx="282" cy="96" r="5"/><circle cx="288" cy="114" r="4.5"/><circle cx="284" cy="132" r="4"/><circle cx="286" cy="148" r="3.5"/>
+          <circle cx="445" cy="74" r="5"/><circle cx="448" cy="92" r="4.5"/><circle cx="442" cy="110" r="4"/>
+          <circle cx="610" cy="88" r="5.5"/><circle cx="607" cy="106" r="5"/><circle cx="613" cy="124" r="4.5"/><circle cx="609" cy="142" r="4"/>
+          <circle cx="775" cy="82" r="5"/><circle cx="778" cy="100" r="4.5"/><circle cx="772" cy="118" r="4"/>
+          <circle cx="965" cy="76" r="5.5"/><circle cx="962" cy="94" r="5"/><circle cx="968" cy="112" r="4.5"/>
+        </g>
+      </g>
+
+      <g opacity="0.68">
+        <circle cx="90" cy="675" r="36" fill="#FFF8F4" stroke="#E8C9B8"/>
+        <circle cx="195" cy="685" r="42" fill="#FFF9F5" stroke="#E8C9B8"/>
+        <circle cx="320" cy="692" r="34" fill="#FFF8F4" stroke="#E8C9B8"/>
+        <circle cx="780" cy="685" r="38" fill="#FFF9F5" stroke="#E8C9B8"/>
+        <circle cx="920" cy="675" r="44" fill="#FFF8F4" stroke="#E8C9B8"/>
+        <circle cx="1080" cy="680" r="40" fill="#FFF9F5" stroke="#E8C9B8"/>
+      </g>
+    </svg>
+
+    <div class="celestial-stage-inner">
+      <div class="invitation-hero-card">
+        <div class="inv-bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="inv-kicker-top">THE NIKAH OF</div>
+
+        <span class="inv-script-name">Zufisha</span>
+        <span class="inv-heart-mark">♥</span>
+        <span class="inv-script-name">Sohel</span>
+
+        <p class="inv-together-line">Together with their families</p>
+        <div class="inv-date-text">11TH DECEMBER 2026</div>
+        <span class="inv-hashtag-script">#Zufisha&amp;Sohel </span>
+            <div class="scroll-explore-wrap" id="scroll-explore-btn">
+      <span class="scroll-explore-label">SCROLL TO EXPLORE</span>
+      <div class="scroll-chevron-circle">⌄</div>
+    </div>
+      </div>
+
+      <div class="couple-hero-art">
+        <img src="items/Muslim_Couple.png" alt="Sohail &amp; Jufisha Muslim Couple" onerror="this.style.display='none'">
+      </div>
+    </div>
+
+    <div class="scroll-explore-wrap" id="scroll-explore-btn">
+      <span class="scroll-explore-label">SCROLL TO EXPLORE</span>
+      <div class="scroll-chevron-circle">⌄</div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       REST OF THE INVITATION SECTIONS (MOBILE-FIRST FRAME)
+       ========================================================= -->
+  <div class="subsequent-shell">
+
+    <!-- MEET THE COUPLE -->
+    <section class="section-wrap reveal" id="meet-couple-sec">
+      <span class="script-heading gold-foil-text">Meet the Couple</span>
+      <h2 class="serif-subheading">Dulha &amp; Dulhan</h2>
+      <div class="section-divider-line"></div>
+      <p class="urdu-lead-text">
+        Do khandaan, do dil aur ek khoobsurat aghaz — hum aapki duaon aur shirkat ke muntazir hain.
+      </p>
+      <!-- <div class="urdu-hashtag">#HameshaSaath</div> -->
+
+      <!-- BRIDE CARD -->
+      <div class="couple-card reveal">
+        <div class="portrait-circle">
+          <div class="portrait-inner">
+            <img src="items/bride.jpg" alt="Jufisha" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="portrait-initials" style="display:none;">J</span>
+          </div>
+        </div>
+        <div class="role-kicker">THE BRIDE • DULHAN</div>
+        <h3 class="couple-script-title gold-foil-text">Zufisha</h3>
+
+        <div class="mini-ornament-row">
+          <span></span>
+          <span style="width:auto; background:none; color:#B88A44; font-size:0.9rem;">☪</span>
+          <span></span>
+        </div>
+
+        <div class="parent-banner">
+          <p>Dukhtar-e-Nek Akhtar: <strong>Janab Muhammad Noor Sayyad</strong></p>
+        </div>
+      </div>
+
+      <div class="medallion-connector">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M15 4C10.8 4 7.5 7.3 7.5 11.5C7.5 15.7 10.8 19 15 19C12 18 10 15 10 11.5C10 8 12 5 15 4Z" fill="#B88A44"/>
+          <circle cx="16.5" cy="9.5" r="1.5" fill="#E2C07D"/>
+        </svg>
+      </div>
+
+      <!-- GROOM CARD -->
+      <div class="couple-card reveal">
+        <div class="portrait-circle">
+          <div class="portrait-inner">
+            <img src="items/groom.jpg" alt="Sohail" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="portrait-initials" style="display:none;">S</span>
+          </div>
+        </div>
+        <div class="role-kicker">THE GROOM • DULHA</div>
+        <h3 class="couple-script-title gold-foil-text">Sohel</h3>
+
+        <div class="mini-ornament-row">
+          <span></span>
+          <span style="width:auto; background:none; color:#B88A44; font-size:0.9rem;">☪</span>
+          <span></span>
+        </div>
+
+        <div class="parent-banner">
+          <p>Farzand-e-Arjumand: <strong>Janab Maheboob Abdul Shaikh</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NIKAH CEREMONY SECTION -->
+    <section class="section-wrap reveal">
+      <span class="script-heading gold-foil-text">Celebrations</span>
+      <h2 class="serif-subheading">Taqreeb-e-Nikah</h2>
+      <div class="section-divider-line"></div>
+      <!-- <p class="urdu-lead-text">
+        Mohabbat, barkat aur apno ki nek duaon se saji ek paak mehfil.
+      </p> -->
+
+      <div class="nikah-event-card">
+        <div class="nikah-art-header">
+          <svg width="210" height="105" viewBox="0 0 210 105" fill="none">
+            <path d="M55 100V52C55 26 78 10 105 10C132 10 155 26 155 52V100" stroke="#B88A44" stroke-width="1.6"/>
+            <path d="M65 100V55C65 34 83 20 105 20C127 20 145 34 145 55V100" stroke="#E2C07D" stroke-width="1"/>
+            <line x1="105" y1="20" x2="105" y2="42" stroke="#9C6F2B" stroke-width="1.3"/>
+            <path d="M98 42H112L115 52L108 64H102L95 52L98 42Z" fill="#E2C07D" stroke="#9C6F2B" stroke-width="1.2"/>
+            <circle cx="105" cy="53" r="3" fill="#FFFBF7"/>
+            <path d="M108 72C103.5 72 100 75.5 100 80C100 84.5 103.5 88 108 88C105 87 103 83.8 103 80C103 76.2 105 73 108 72Z" fill="#B88A44"/>
+            <circle cx="110" cy="78" r="1.6" fill="#9C6F2B"/>
+          </svg>
+        </div>
+
+        <div class="nikah-card-body">
+          <div class="nikah-title-row">
+            <span style="color:#B88A44; font-size:1.35rem;">☪</span>
+            <span>Nikah Ceremony</span>
+          </div>
+          <p class="nikah-urdu-desc">
+            Woh mubarak lamha jab do roohon ka paak bandhan aap sabhi ki duaon ke saaye mein mukammal hoga.
+          </p>
+
+          <div class="nikah-hr"></div>
+
+          <div class="info-line">
+            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>Friday, 11 December 2026 <br><small style="color:#75625A;">(01 Rajab 1448 Hijri)</small></span>
+          </div>
+
+          <div class="info-line">
+            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
+            </svg>
+            <span>10:35 AM</span>
+          </div>
+
+          <div class="info-line">
+            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>NBS Suleman Function Hall, Nilanga Road, Ausa, District Latur, Maharashtra</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOLDEN SCRATCH CARD - SAVE THE DATE -->
+    <section class="section-wrap reveal">
+      <span class="script-heading gold-foil-text">A Little Surprise</span>
+      <h2 class="serif-subheading">Save The Date</h2>
+      <div class="section-divider-line"></div>
+      <p class="urdu-lead-text">
+        Niche diye gaye sunehre card ko ungli se scratch karein aur hamare Nikah ki mubarak tareekh dekhein.
+      </p>
+
+      <div class="scratch-wrapper" id="scratch-box">
+        <div class="scratch-revealed-content">
+          <span class="scratch-kicker">SAVE THE DATE</span>
+          <div class="scratch-big-date gold-foil-text">11th December 2026</div>
+          <div class="scratch-hijri">Friday • 01 Rajab 1448 Hijri • 10:35 AM</div>
+          <div class="scratch-venue-mini">NBS Suleman Function Hall, Nilanga Road, Ausa</div>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <div class="swipe-hint">SWIPE ACROSS THE GOLDEN CARD</div>
+
+      <div style="text-align:center; margin-top:18px;">
+        <button type="button" class="btn-metallic-gold" id="calendar-btn">
+          📅 Add to Calendar
+        </button>
+      </div>
+    </section>
+
+    <!-- BURGUNDY COUNTDOWN -->
+    <section class="burgundy-countdown-section reveal">
+      <span class="script-heading countdown-script-title">
+        Counting Down
+      </span>
+      <h2 class="serif-subheading" style="color:#FDF6F0; font-size:1.45rem;">
+        Nikah Ke Mubarak Lamhe Ka Intezaar
+      </h2>
+
+      <div class="countdown-grid-4">
+        <div class="burgundy-tile">
+          <span class="tile-number" id="cd-days">00</span>
+          <span class="tile-unit">DAYS</span>
+        </div>
+        <div class="burgundy-tile">
+          <span class="tile-number" id="cd-hours">00</span>
+          <span class="tile-unit">HOURS</span>
+        </div>
+        <div class="burgundy-tile">
+          <span class="tile-number" id="cd-mins">00</span>
+          <span class="tile-unit">MINUTES</span>
+        </div>
+        <div class="burgundy-tile">
+          <span class="tile-number" id="cd-secs">00</span>
+          <span class="tile-unit">SECONDS</span>
+        </div>
+      </div>
+
+      <p style="font-size:0.95rem; font-weight:600; color:#F3D999;">11th December 2026 • 10:35 AM</p>
+      <p style="font-size:0.86rem; color:rgba(253,246,240,0.88); margin-top:4px; line-height:1.5;">
+        NBS Suleman Function Hall<br>
+        Nilanga Road, Ausa, District Latur, Maharashtra, India
+      </p>
+    </section>
+
+    <!-- MOMENTS - OUR STORY & PHOTO ALBUM -->
+    <section class="section-wrap reveal">
+      <span class="script-heading gold-foil-text">Moments</span>
+      <h2 class="serif-subheading">Our Story &amp; Photo Album</h2>
+      <div class="section-divider-line"></div>
+      <p class="urdu-lead-text">
+        Chand khoobsurat yaadein aur lamhe jo hamein.
+      </p>
+
+      <div class="story-carousel-box">
+        <button type="button" class="carousel-arrow arrow-left" id="prev-slide-btn" aria-label="Previous">❮</button>
+        <button type="button" class="carousel-arrow arrow-right" id="next-slide-btn" aria-label="Next">❯</button>
+
+        <div class="carousel-track" id="carousel-track">
+        <div class="carousel-slide active" data-slide>
+        
+            
+        <div class="carousel-slide active" data-slide data-video-src="items/Wedding Invitation_1.mp4">
+            <div class="media-9x16-frame" data-video-src="items/Wedding Invitation_1.mp4">
+             <video src="items/Wedding Invitation_1.mp4" preload="auto" muted loop playsinline autoplay style="width:100%; border-radius:8px; box-shadow:0 0 12px rgba(0,0,0,0.3);"></video>
+            </div>
+        </div>
+        </div>
+
+          <div class="carousel-slide" data-slide>
+            <div class="carousel-slide active" data-slide data-video-src="items/Wedding Invitation_1.mp4">
+            <div class="media-9x16-frame" data-video-src="items/Wedding Invitation_1.mp4">
+             <video src="items/Card_video.mp4" preload="auto" muted loop playsinline autoplay style="width:100%; border-radius:8px; box-shadow:0 0 12px rgba(0,0,0,0.3);"></video>
+            </div>
+        </div>
+          </div>
+          <div class="carousel-slide" data-slide>
+            <img src="items/card.jpeg" alt="Story 3" data-fallback-photo>
+          </div>
+          <div class="carousel-slide" data-slide>
+            <img src="items/card2.jpeg" alt="Story 4" data-fallback-photo>
+          </div>
+
+          <div class="carousel-slide" data-slide>
+            <img src="items/Muslim_Couple.png" alt="Story 5" data-fallback-photo >
+          </div>
+
+          <div class="carousel-slide" data-slide>
+            <img src="items/Zufisha & Sohel.png" alt="Story 6" data-fallback-photo>
+            <div class="slide-caption">InshaAllah, hamesha saath aur salamat</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="carousel-dots" id="carousel-dots"></div>
+
+      <div class="album-grid-2col" id="album-grid">
+        <div class="album-thumb" data-goto="0"><img src="items/story-1.jpg" alt="Album 1" onerror="this.parentElement.style.display='none'"></div>
+        <div class="album-thumb" data-goto="1"><img src="items/story-2.jpg" alt="Album 2" onerror="this.parentElement.style.display='none'"></div>
+        <div class="album-thumb" data-goto="2"><img src="items/story-3.jpg" alt="Album 3" onerror="this.parentElement.style.display='none'"></div>
+        <div class="album-thumb" data-goto="3"><img src="items/story-4.jpg" alt="Album 4" onerror="this.parentElement.style.display='none'"></div>
+        <div class="album-thumb" data-goto="4"><img src="items/story-5.jpg" alt="Album 5" onerror="this.parentElement.style.display='none'"></div>
+        <div class="album-thumb" data-goto="5"><img src="items/story-6.jpg" alt="Album 6" onerror="this.parentElement.style.display='none'"></div>
+      </div>
+    </section>
+
+    <!-- WITH BLESSINGS FROM OUR FAMILIES -->
+    <section class="section-wrap reveal">
+      <span class="script-heading gold-foil-text">With Blessings From</span>
+      <h2 class="serif-subheading">Our Families</h2>
+      <div class="section-divider-line"></div>
+      <p class="urdu-lead-text">
+        Do khandaan mohabbat aur shukr-guzari ke saath is muqaddas rishte ka istaqbal karte hain.
+      </p>
+
+      <div class="family-card">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 4C16.5 7 19 9.5 19 13C19 15.8 16.8 18 14 18C11.2 18 9 15.8 9 13C9 9.5 11.5 7 14 4Z" stroke="#B88A44" stroke-width="1.5"/>
+          <path d="M14 18V25M10 22H18" stroke="#B88A44" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="family-tag">BRIDE'S FAMILY</div>
+        <div class="family-line"></div>
+        <div class="family-elder-name">Daughter of Janab Muhammad Noor Sayyad</div>
+      </div>
+
+      <div class="family-card">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 4C16.5 7 19 9.5 19 13C19 15.8 16.8 18 14 18C11.2 18 9 15.8 9 13C9 9.5 11.5 7 14 4Z" stroke="#B88A44" stroke-width="1.5"/>
+          <path d="M14 18V25M10 22H18" stroke="#B88A44" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="family-tag">GROOM'S FAMILY</div>
+        <div class="family-line"></div>
+        <div class="family-elder-name">Son of Janab Mehboob Abdul Shaikh</div>
+      </div>
+    </section>
+
+    <!-- WEDDING LOCATION & MAP -->
+    <section class="section-wrap reveal">
+      <span class="script-heading gold-foil-text">Venue &amp; Directions</span>
+      <h2 class="serif-subheading">Maqam-e-Nikah</h2>
+      <div class="section-divider-line"></div>
+
+      <div class="map-frame-card">
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:700; color:var(--burgundy-deep);">
+          NBS Suleman Function Hall
+        </h3>
+        <p style="font-size:0.9rem; color:var(--text-soft); margin-top:4px; line-height:1.5;">
+          Nilanga Road, Ausa,<br>District Latur, Maharashtra, India.
+        </p>
+
+        <div id="wedding-map"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:14px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=NBS+Sulemana+Function+Hall+Nilanga+Road+Ausa+District+Latur+Maharashtra+India"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-metallic-gold">
+            🧭 Get Directions
+          </a>
+          <button type="button" class="btn-outline-gold" id="copy-address-btn">
+            📋 Copy Address
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING QUOTE & BURGUNDY FOOTER -->
+    <section class="quote-banner-section reveal">
+      <p class="big-script-quote gold-foil-text">
+        “Your presence and duas will make our special day even more beautiful.”
+      </p>
+      <div class="section-divider-line"></div>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--text-charcoal); font-weight:600;">
+        Allah Ta'ala is rishte ko mohabbat, barkat aur sukoon se nawaze. Ameen.
+      </p>
+    </section>
+
+    <footer class="burgundy-footer">
+      <div class="footer-names">Zufisha &amp; Sohel</div>
+      <div class="section-divider-line" style="margin:8px auto 16px;"></div>
+
+      <p style="font-size:0.92rem; color:#F3D999; font-style:italic; margin-bottom:8px;">
+        With love and duas,
+      </p>
+      <p style="font-size:0.94rem; line-height:1.65; color:#FDF6F0;">
+        <strong>The Muhammad Noor Sayyad Family</strong><br>
+        &amp;<br>
+        <strong>The Maheboob Abdul Shaikh Family</strong>
+      </p>
+      <p style="font-size:0.78rem; color:rgba(253,246,240,0.72); margin-top:20px;">
+        Friday, 11 December 2026 • NBS Suleman Function Hall, Ausa
+      </p>
+      <p style="font-size:0.78rem; color:rgba(253,246,240,0.72); margin-top:20px;">
+        Creator & developer :- Shoaib Maheboob Sayyed
+      </p>
+      <div class="developer-credit">
+        <p>Creator &amp; Developer: <strong>Shoaib Maheboob Sayyed</strong></p>
+        <p>
+          Instagram:
+          <a href="https://www.instagram.com/sayyed_shoaib13?fqnt=d250ZXNmNHQyZmI0" target="_blank" rel="noopener noreferrer">
+            @sayyed_shoaib13
+          </a>
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Floating Music Control Button -->
+  <button type="button" class="music-pill-btn" id="music-btn" aria-label="Toggle Nasheed">
+    <div class="eq-bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </button>
+
+  <div class="toast-popup" id="toast-box">Address copied!</div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
